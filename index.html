@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 8 ICT Quiz App | NCTB 2026 Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">8</div>
+          <div>
+            <h1 class="brand-title">Class 8 ICT Quiz Studio</h1>
+            <p class="brand-subtitle">NCTB 2026 Edition • Chapters 1–5 • <span id="header-sub-total">578</span> Questions</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="mastery-pill" title="Distinct questions answered correctly">
+            <span class="mastery-dot"></span>
+            <span>Mastered: <strong id="header-mastered">0</strong> / <span id="header-total">578</span></span>
+          </div>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Light / Dark mode">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Main menu">
+        <button class="nav-tab active" data-view="quiz" type="button">
+          <span>🎯</span> Quiz Mode
+        </button>
+        <button class="nav-tab" data-view="study" type="button">
+          <span>📚</span> Flashcards &amp; Revision
+        </button>
+        <button class="nav-tab" data-view="stats" type="button">
+          <span>📊</span> Progress &amp; Bookmarks
+          <span id="mistakes-badge" class="tab-badge hidden">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== VIEW 1: QUIZ MODE ==================== -->
+      <section id="view-quiz" class="view active">
+        <!-- Quiz Setup Panel -->
+        <div id="quiz-setup" class="card setup-card">
+          <div class="card-header">
+            <div>
+              <h2>Start a New Quiz</h2>
+              <p class="muted">Choose your question source, chapter, session length, and practice rules.</p>
+            </div>
+            <div class="quick-stats-row">
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="stat-total-count">578</span>
+                <span class="mini-stat-lbl">Total Qs</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="stat-mcq-count">473</span>
+                <span class="mini-stat-lbl">Chapter MCQs</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="stat-textbook-count">27</span>
+                <span class="mini-stat-lbl">Book Samples</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="stat-ol-count">78</span>
+                <span class="mini-stat-lbl">Key Terms</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <label class="section-label">1. Select Question Source</label>
+            <div class="segmented-grid" id="source-selector">
+              <button type="button" class="seg-btn active" data-source="all">
+                <span class="seg-title">All Questions</span>
+                <span class="seg-sub" id="src-count-all">230 items</span>
+              </button>
+              <button type="button" class="seg-btn" data-source="mcq">
+                <span class="seg-title">Chapter MCQs</span>
+                <span class="seg-sub" id="src-count-mcq">125 items</span>
+              </button>
+              <button type="button" class="seg-btn" data-source="textbook">
+                <span class="seg-title">Textbook Samples</span>
+                <span class="seg-sub" id="src-count-textbook">27 items</span>
+              </button>
+              <button type="button" class="seg-btn" data-source="oneliner">
+                <span class="seg-title">Key Terms &amp; Q&amp;A</span>
+                <span class="seg-sub" id="src-count-oneliner">78 items</span>
+              </button>
+              <button type="button" class="seg-btn" data-source="mistakes">
+                <span class="seg-title">Mistakes to Review</span>
+                <span class="seg-sub" id="src-count-mistakes">0 items</span>
+              </button>
+              <button type="button" class="seg-btn" data-source="bookmarks">
+                <span class="seg-title">Bookmarked</span>
+                <span class="seg-sub" id="src-count-bookmarks">0 items</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <label class="section-label">2. Filter by Chapter</label>
+            <div id="category-chips" class="chip-grid"></div>
+          </div>
+
+          <div class="setup-section">
+            <label class="section-label">3. Difficulty Level</label>
+            <div class="count-pills" id="difficulty-selector">
+              <button type="button" class="pill-btn active" data-diff="all">All Levels (<span id="diff-count-all">578</span>)</button>
+              <button type="button" class="pill-btn" data-diff="easy">🟢 Easy (<span id="diff-count-easy">0</span>)</button>
+              <button type="button" class="pill-btn" data-diff="medium">🟡 Medium (<span id="diff-count-medium">0</span>)</button>
+              <button type="button" class="pill-btn" data-diff="hard">🔴 Hard (<span id="diff-count-hard">0</span>)</button>
+            </div>
+          </div>
+
+          <div class="setup-two-col">
+            <div class="setup-section">
+              <label class="section-label">4. Number of Questions</label>
+              <div class="count-pills" id="count-selector">
+                <button type="button" class="pill-btn" data-count="10">10</button>
+                <button type="button" class="pill-btn active" data-count="20">20</button>
+                <button type="button" class="pill-btn" data-count="30">30</button>
+                <button type="button" class="pill-btn" data-count="50">50</button>
+                <button type="button" class="pill-btn" data-count="100">100</button>
+                <button type="button" class="pill-btn" data-count="all">All (<span id="matching-count-lbl">578</span>)</button>
+              </div>
+            </div>
+
+            <div class="setup-section">
+              <label class="section-label">5. Quiz Settings</label>
+              <div class="toggles-list">
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-shuffle-q" checked />
+                  <span>Shuffle questions</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-shuffle-opts" checked />
+                  <span>Shuffle answer options</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-instant-feedback" checked />
+                  <span>Show instant feedback &amp; explanation</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-timer" />
+                  <span>Enable 30-second timer per question</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-footer">
+            <div class="available-note">
+              <strong id="setup-match-count">230</strong> questions match your selected filters.
+            </div>
+            <button id="start-quiz-btn" class="primary-btn" type="button">
+              Start Quiz →
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Quiz Arena -->
+        <div id="quiz-arena" class="card arena-card hidden">
+          <div class="arena-top">
+            <div class="arena-meta">
+              <span class="q-counter" id="q-counter">Question 1 / 20</span>
+              <span class="cat-badge" id="q-category">Ch 1: Importance of ICT</span>
+              <span class="source-badge" id="q-source-badge">MCQ</span>
+              <span class="diff-badge hidden" id="q-difficulty-badge">Medium</span>
+            </div>
+            <div class="arena-controls">
+              <div id="timer-pill" class="timer-pill hidden">⏱️ <span id="timer-sec">30</span>s</div>
+              <div class="score-pill">Score: <strong id="live-score">0</strong></div>
+              <div class="streak-pill" id="streak-pill" title="Current streak">🔥 <span id="live-streak">0</span></div>
+              <button id="bookmark-btn" class="icon-btn" type="button" title="Bookmark (B)" aria-label="Bookmark question">☆</button>
+              <button id="quit-quiz-btn" class="ghost-btn danger-text" type="button">Finish</button>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="quiz-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <div class="question-box">
+            <div class="topic-bar">
+              <div id="question-meta-line" class="question-lesson hidden"></div>
+              <button id="toggle-summary-btn" class="summary-toggle-btn hidden" type="button" aria-expanded="false">💡 Lesson Summary</button>
+            </div>
+            <p id="question-summary-box" class="lesson-summary-box hidden"></p>
+            <h2 id="question-text" class="question-text">Loading question...</h2>
+            <figure id="question-image-wrap" class="quiz-image-figure hidden">
+              <img id="question-image" src="" alt="" />
+              <figcaption id="question-image-caption"></figcaption>
+            </figure>
+          </div>
+
+          <div id="options-list" class="options-list" role="radiogroup" aria-label="Answer options"></div>
+
+          <div id="explanation-box" class="explanation-box hidden">
+            <div class="explanation-title" id="explanation-status">Correct!</div>
+            <p id="explanation-text"></p>
+            <div id="explanation-summary" class="exp-lesson-summary hidden"></div>
+            <figure id="explanation-image-wrap" class="quiz-image-figure is-exp hidden">
+              <img id="explanation-image" src="" alt="" />
+              <figcaption id="explanation-image-caption"></figcaption>
+            </figure>
+          </div>
+
+          <div class="arena-footer">
+            <div class="kbd-hint">Shortcuts: A–D / 1–4 select • Shift+B bookmark • Enter / → next • ← prev</div>
+            <div class="arena-nav-btns">
+              <button id="prev-q-btn" class="secondary-btn" type="button">← Previous</button>
+              <button id="next-q-btn" class="primary-btn" type="button">Next Question →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Result Summary -->
+        <div id="quiz-result" class="card result-card hidden">
+          <div class="result-hero">
+            <div class="score-ring" id="result-ring">
+              <span class="ring-percent" id="result-percent">0%</span>
+              <span class="ring-label">Accuracy</span>
+            </div>
+            <div class="result-summary-text">
+              <span class="result-badge" id="result-grade-badge">Great work!</span>
+              <h2 id="result-heading">Quiz Complete</h2>
+              <p class="muted" id="result-subtext">You answered 16 out of 20 questions correctly.</p>
+              <div class="result-kpis">
+                <div class="kpi"><strong id="res-correct">0</strong><span>Correct</span></div>
+                <div class="kpi"><strong id="res-wrong">0</strong><span>Wrong</span></div>
+                <div class="kpi"><strong id="res-skipped">0</strong><span>Skipped</span></div>
+                <div class="kpi"><strong id="res-streak">0</strong><span>Best Streak</span></div>
+                <div class="kpi"><strong id="res-time">0s</strong><span>Time</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="retry-mistakes-btn" class="secondary-btn hidden" type="button">🔁 Retry Missed Questions</button>
+            <button id="new-quiz-btn" class="primary-btn" type="button">✨ New Quiz Setup</button>
+          </div>
+
+          <div class="review-header">
+            <h3>Answer Review</h3>
+            <div class="review-filters">
+              <button type="button" class="pill-btn active" data-review-filter="all">All</button>
+              <button type="button" class="pill-btn" data-review-filter="wrong">Wrong Only</button>
+            </div>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: FLASHCARDS & REVISION ==================== -->
+      <section id="view-study" class="view hidden">
+        <div class="card study-controls-card">
+          <div class="study-toolbar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input id="study-search" type="search" placeholder="Search questions, terms, or answers (e.g. Router, VisiCalc, SWIFT)..." />
+            </div>
+            <select id="study-category" aria-label="Chapter filter">
+              <option value="all">All Chapters</option>
+            </select>
+            <select id="study-source" aria-label="Source filter">
+              <option value="all">All Sources</option>
+              <option value="mcq">Chapter MCQs</option>
+              <option value="textbook">Textbook Samples</option>
+              <option value="oneliner">Key Terms &amp; Q&amp;A</option>
+            </select>
+            <select id="study-difficulty" aria-label="Difficulty filter">
+              <option value="all">All Levels</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+            <div class="mode-switch">
+              <button type="button" class="pill-btn active" data-study-mode="flashcard">Flashcards</button>
+              <button type="button" class="pill-btn" data-study-mode="list">Full List</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Deck -->
+        <div id="flashcard-stage" class="flashcard-stage">
+          <div class="flashcard-meta">
+            <span id="fc-counter">Card 1 / 230</span>
+            <div class="fc-badges">
+              <span id="fc-cat" class="cat-badge">Ch 1</span>
+              <span id="fc-src" class="source-badge">MCQ</span>
+              <span id="fc-diff" class="diff-badge hidden">Medium</span>
+            </div>
+            <button id="fc-bookmark" class="icon-btn" type="button" title="Bookmark (B)">☆</button>
+          </div>
+
+          <div id="flashcard-box" class="flashcard" tabindex="0" role="button" aria-label="Click card to reveal or hide answer">
+            <div class="flashcard-front">
+              <span class="fc-label">Question (click or press Space to flip)</span>
+              <div id="fc-lesson" class="question-lesson hidden"></div>
+              <h2 id="fc-question" class="fc-question">...</h2>
+              <figure id="fc-image-wrap" class="quiz-image-figure hidden">
+                <img id="fc-image" src="" alt="" />
+                <figcaption id="fc-image-caption"></figcaption>
+              </figure>
+            </div>
+            <div id="fc-answer-panel" class="flashcard-back hidden">
+              <span class="fc-label">Answer &amp; Explanation</span>
+              <div id="fc-answer" class="fc-answer">...</div>
+              <p id="fc-explanation" class="fc-explanation"></p>
+              <div id="fc-lesson-summary" class="exp-lesson-summary hidden"></div>
+              <figure id="fc-answer-image-wrap" class="quiz-image-figure is-exp hidden">
+                <img id="fc-answer-image" src="" alt="" />
+                <figcaption id="fc-answer-image-caption"></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="flashcard-actions">
+            <button id="fc-prev" class="secondary-btn" type="button">← Previous</button>
+            <button id="fc-flip" class="primary-btn" type="button">Show / Hide Answer</button>
+            <button id="fc-next" class="secondary-btn" type="button">Next →</button>
+          </div>
+        </div>
+
+        <!-- Full List Revision View -->
+        <div id="study-list-stage" class="study-list-stage hidden">
+          <div class="list-toolbar">
+            <span id="list-count-lbl" class="muted">Showing 230 questions</span>
+            <button id="toggle-all-answers-btn" class="secondary-btn" type="button">Show All Answers</button>
+          </div>
+          <div id="study-list-container" class="study-list-container"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: STATS & SAVED ==================== -->
+      <section id="view-stats" class="view hidden">
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <h3>Overall Progress</h3>
+            <div class="big-stats-row">
+              <div class="big-stat">
+                <strong id="st-attempted">0</strong>
+                <span>Questions Answered</span>
+              </div>
+              <div class="big-stat">
+                <strong id="st-accuracy">0%</strong>
+                <span>Accuracy Rate</span>
+              </div>
+              <div class="big-stat">
+                <strong id="st-bookmarks">0</strong>
+                <span>Bookmarked</span>
+              </div>
+              <div class="big-stat">
+                <strong id="st-mistakes">0</strong>
+                <span>Mistakes Saved</span>
+              </div>
+            </div>
+            <div class="stats-action-row">
+              <button id="practice-mistakes-btn" class="primary-btn" type="button">Practice Mistakes</button>
+              <button id="practice-bookmarks-btn" class="secondary-btn" type="button">Quiz Bookmarks</button>
+              <button id="reset-progress-btn" class="ghost-btn danger-text" type="button">Reset All Data</button>
+            </div>
+          </div>
+
+          <div class="card stat-card">
+            <h3>Mastery by Chapter</h3>
+            <div id="category-stats-bars" class="category-bars"></div>
+          </div>
+        </div>
+
+        <div class="saved-lists-grid">
+          <div class="card">
+            <div class="saved-header">
+              <h3>Saved Mistakes</h3>
+              <button id="clear-mistakes-btn" class="ghost-btn" type="button">Clear List</button>
+            </div>
+            <div id="mistakes-list" class="saved-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="saved-header">
+              <h3>Bookmarked Questions</h3>
+              <button id="clear-bookmarks-btn" class="ghost-btn" type="button">Clear Bookmarks</button>
+            </div>
+            <div id="bookmarks-list" class="saved-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="img-lightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true" aria-label="Enlarged image preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script defer src="data/mcqs.js"></script>
+  <script defer src="data/oneliners.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
